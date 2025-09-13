@@ -1,0 +1,75 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: whitesmoke;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/* wrapper sebagai pembatas / reference untuk posisi absolut */
+.wrapper{
+  width: 700px;
+  max-width: 92%;
+  text-align: center;
+  padding: 30px 20px;
+  position: relative; /* penting untuk posisi absolut anaknya */
+}
+
+/* batasi ukuran gif dan jangan blokir klik (pointer-events: none) */
+.gif{
+  display: block;
+  margin: 10px auto;
+  width: 320px;    /* sesuaikan kalau mau lebih besar/kecil */
+  height: auto;
+  pointer-events: none; /* biar mouse/touch nggak terblokir oleh gambar */
+}
+
+/* pertanyaan */
+.question{
+  color: #e94458;
+  font-size: 1.5rem;
+  margin-bottom: 18px;
+}
+
+/* area tombol: jadi reference untuk posisi random */
+.btn-group{
+  position: relative;
+  height: 140px; /* area di mana tombol bisa 'lari' */
+  width: 100%;
+  margin-top: 18px;
+}
+
+/* tombol styling */
+button{
+  position: absolute; /* supaya bisa dipindah (left/top) */
+  width: 150px;
+  height: 50px;
+  border-radius: 30px;
+  border: 2px solid #e94458;
+  font-size: 1.1rem;
+  cursor: pointer;
+  z-index: 20; /* pastikan selalu di atas */
+  transition: transform .15s ease;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+}
+
+/* posisi awal Yes (kiri) dan No (kanan) */
+.yes-btn{
+  left: calc(50% - 220px);
+  top: 20px;
+  background: #e94458;
+  color: white;
+}
+
+.no-btn{
+  left: calc(50% + 70px);
+  top: 20px;
+  background: white;
+  color: #e94458;
+}
+
+/* disable outline ketika klik supaya tampilan rapi */
+button:focus{ outline: none; }
